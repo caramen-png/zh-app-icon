@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>중국어</title>
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#e8352f">
+<script>
+  var APP = "https://claude.ai/artifact/KYRmjrEPprPMJVx6ujvDSc";
+  // 홈 화면 아이콘으로 열면(?launch) 바로 앱으로 이동. 설정 중인 탭에서는 이동하지 않음.
+  if (location.search.indexOf("launch") > -1 && !sessionStorage.getItem("setup")) {
+    location.replace(APP);
+  }
+</script>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(160deg,#ff7a45,#e8352f 55%,#b81d2c);color:#fff;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+  .c{max-width:420px;padding:28px;text-align:center}
+  img{width:120px;height:120px;border-radius:28px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  h1{font-size:24px;margin:18px 0 6px}
+  p{opacity:.92;line-height:1.6}
+  button,a.btn{display:block;width:100%;box-sizing:border-box;margin:12px 0;padding:15px;border:0;border-radius:16px;
+    font-size:17px;font-weight:700;text-decoration:none;cursor:pointer}
+  button{background:#fff;color:#e8352f}
+  a.btn{background:rgba(255,255,255,.18);color:#fff}
+  ol{text-align:left;background:rgba(0,0,0,.15);border-radius:16px;padding:16px 16px 16px 36px;line-height:1.8;display:none}
+  ol.on{display:block}
+</style>
+</head>
+<body>
+<div class="c">
+  <img src="icon-180.png" alt="">
+  <h1>노래로 중국어</h1>
+  <p>홈 화면에 이 아이콘을 추가하면<br>누를 때마다 바로 앱이 열려요.</p>
+  <button id="setup">① 홈 화면 추가 준비하기</button>
+  <ol id="steps">
+    <li>아래쪽 <b>공유 버튼(□↑)</b>을 누르세요.</li>
+    <li><b>홈 화면에 추가</b>(Add to Home Screen)를 누르세요.</li>
+    <li><b>웹 앱으로 열기</b>(Open as Web App)가 보이면 <b>꺼주세요</b>. 그래야 로그인이 유지돼요.</li>
+    <li><b>추가</b>를 누르면 끝!</li>
+  </ol>
+  <a class="btn" id="go">그냥 앱 열기</a>
+</div>
+<script>
+  document.getElementById("go").href = APP;
+  document.getElementById("setup").onclick = function(){
+    sessionStorage.setItem("setup","1");
+    history.replaceState(null,"","?launch");
+    document.getElementById("steps").classList.add("on");
+    this.textContent = "② 이제 공유 버튼 → 홈 화면에 추가";
+  };
+</script>
+</body>
+</html>
